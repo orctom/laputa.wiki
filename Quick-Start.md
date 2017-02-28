@@ -41,5 +41,21 @@ public class SampleServer {
 }
 ```
 
+## Configure
+laputa-service is expecting a configure file named `application.conf`, which is format of [HOCON](https://github.com/typesafehub/config#using-hocon-the-json-superset).
+
+Sample:
+```
+server {
+  ...
+  https {
+    port = 7443
+    privateKey = "ssl/private.key"
+    certificate = "ssl/certificate.crt"
+  }
+  ...
+}
+```
+
 ## Controller
 Controllers have to be injected into Spring's container by `@Controller` annotation, then you can put `@Path` annotations on controller classes and their methods, to tell the framework which URL or URL pattern that been annotated method is to process.
