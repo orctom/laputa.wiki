@@ -22,7 +22,7 @@ Add laputa-service and spring-context (and logger) to your classpath, e.g. for M
 The main class is the one to bootstrap the service, quite similar with `SpringBoot`'s startup class.
 It needs to be a `Configuration` class, with `ComponentScan`.
 
-Sample:
+Main Class:
 ```
 @Configuration
 @ComponentScan({
@@ -44,7 +44,7 @@ public class SampleServer {
 ## Configure
 laputa-service is expecting a configure file named `application.conf`, which is format of [HOCON](https://github.com/typesafehub/config#using-hocon-the-json-superset).
 
-Sample:
+application.conf:
 ```
 server {
   ...
@@ -59,3 +59,25 @@ server {
 
 ## Controller
 Controllers have to be injected into Spring's container by `@Controller` annotation, then you can put `@Path` annotations on controller classes and their methods, to tell the framework which URL or URL pattern that been annotated method is to process.
+
+Sample Controller:
+```
+
+@Controller
+@Path("/product")
+public class ProductController {
+
+  @Inject
+  private ProductService productService;
+
+  @Path("/categories")
+  public List<Category> categories() {
+    return productService.getCategories();
+  }
+
+  @Path("/{skuId}")
+  public SKU sku(@Param("skuId") String skuId) {
+    return productService.getSKU(skuId);
+  }
+}
+```
