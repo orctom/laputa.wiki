@@ -10,7 +10,7 @@ Web project requires a web.xml, can be optional now, but I'll still have to decl
 
 For embedded servlet container such as Jetty, Jetty plugin works nice, but when I need to add breakpoints and debug my code, I have to do some extra jobs. 
 
-For standalone servlet containers such as Tomcat, oh I have to delete all other applications from it, otherwise it starts up with a bunch of unrelated applications, took much longer time to (re)start and is also resource wasting. 
+For standalone servlet containers such as Tomcat, I have to delete all other applications from it, otherwise it starts up with a bunch of unrelated applications, take longer time to (re)start and is also a wasting of resource. 
 
 _All these are distracting me from focus on implementing the business logic in my service._
 
